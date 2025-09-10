@@ -23,7 +23,7 @@ function Login() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
-            <FaUser />
+            <FaUser className="icon"/>
           </div>
           <div className="container_login__input_field">
             <input
@@ -32,13 +32,14 @@ function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <FaLock />
+            <FaLock className="icon"/>
           </div>
-          <div className="container_login__checkbox">
+          <div className="container_login__more_options">
             <label>
               <input type="checkbox" />
               Lembre de mim
             </label>
+            <a href="#">Esqueceu a senha?</a>
           </div>
           <button>Entrar</button>
           <div className="container_login__signup">
