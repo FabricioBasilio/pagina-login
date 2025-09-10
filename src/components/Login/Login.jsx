@@ -1,34 +1,54 @@
 import { FaUser, FaLock } from "react-icons/fa";
 import "./Login.scss";
 
+import { useState } from "react";
+
 function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+  }
+
   return (
-    <div className="container_login">
-      <form>
-        <h1>Faça login</h1>
-        <div>
-          <input type="email" placeholder="E-mail" />
-          <FaUser />
-        </div>
-        <div>
-          <input type="password" placeholder="Senha" />
-          <FaLock />
-        </div>
-        <div className="container_login__checkbox">
-          <label>
-            <input type="checkbox" />
-            Lembre de mim
-          </label>
-        </div>
-
-
-        <button>Entrar</button>
-
-        <div className="container_login__signup">
-          <p>Não tem uma conta? <a href="#">Registrar</a></p>
-        </div>
-      </form>
-    </div>
+    <main>
+      <section className="container_login">
+        <form onSubmit={handleSubmit}>
+          <h1>Faça login</h1>
+          <div className="container_login__input_field">
+            <input
+              type="email"
+              placeholder="E-mail"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+            <FaUser />
+          </div>
+          <div className="container_login__input_field">
+            <input
+              type="password"
+              placeholder="Senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <FaLock />
+          </div>
+          <div className="container_login__checkbox">
+            <label>
+              <input type="checkbox" />
+              Lembre de mim
+            </label>
+          </div>
+          <button>Entrar</button>
+          <div className="container_login__signup">
+            <p>
+              Não tem uma conta? <a href="#">Registrar</a>
+            </p>
+          </div>
+        </form>
+      </section>
+    </main>
   );
 }
 

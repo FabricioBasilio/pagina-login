@@ -1,0 +1,18 @@
+$cor1: #000000;
+$corSombraTexto: $cor1;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  text-shadow: 1px 1px 2.5px $corSombraTexto;
+}
+
+body {
+  background-image: url("./assets/background/bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; //retirar ou colocar em auto depois
+}
